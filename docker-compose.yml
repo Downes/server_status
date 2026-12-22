@@ -1,0 +1,33 @@
+# status.mooc.ca — admin-only server status (reads the internal Beszel hub).
+# No .env: the non-secret bootstrap values are below; the Beszel readonly
+# credentials are admin settings, entered from CList's Admin panel.
+services:
+  server_status:
+    build: .
+    container_name: server_status
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    environment:
+      KVSTORE_URL: https://kvstore.mooc.ca
+      # Who may use this app at all (it is admin-only). Not stored as a setting,
+      # because it is what gates changing the settings.
+      ADMIN_USERNAMES: downes
+      DATA_DIR: /data
+    volumes:
+      - server_status_data:/data
+    networks:
+      - web               # Caddy -> server_status:8087
+      - beszel_internal   # server_status -> beszel:8090
+
+volumes:
+  server_status_data:
+
+networks:
+  web:
+    external: true
+  beszel_internal:
+    external: true
