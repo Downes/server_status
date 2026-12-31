@@ -20,6 +20,9 @@ unset), 502 `beszel_unavailable` (hub down / login rejected); history also 400 `
 Same issuer-aware pattern as survey: kvstore Bearer token verified with
 `clist_kvstore_auth.sync`, username must be in `ADMIN_USERNAMES` (compose env)
 and issuer in the `ALLOWED_KVSTORE_URLS` setting. **Every data route is admin-only.**
+Since clist-kvstore-auth 444bdd3 (2026-12-30), key fetches use the library's
+safe fetcher: https only, public addresses only, no redirects, with size and
+time limits. A JWT whose `iss` isn't a canonical public https origin is refused.
 
 ## Configuration — no .env
 - Bootstrap values (`KVSTORE_URL`, `ADMIN_USERNAMES`, `DATA_DIR`) are plain
